@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotice con Hidrolimpio</title>
+<meta name="description" content="Cotice su lavado a presión de aceras, patios, cercas, techos y locales comerciales. San Pablo Viejo, David. Servicio en todo Chiriquí.">
+<link rel="icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cotice con Hidrolimpio">
+<meta property="og:description" content="Lavado a presión en Chiriquí: aceras, patios, cercas, techos y negocios. Calcule su precio aproximado y agende su cita por WhatsApp.">
+<meta property="og:url" content="https://centrointegraldeforacademica-star.github.io/hidrolimpio/">
+<meta property="og:image" content="https://centrointegraldeforacademica-star.github.io/hidrolimpio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF4F3,#0c1e2e);--card:light-dark(#ffffff,#132c42);--ink:light-dark(#12395A,#e6f1f6);--soft:light-dark(#4a6a82,#a8c3d4);
+--navy:#12395A;--aqua:#1FA8C9;--line:light-dark(#cfe0e6,#24465f);--field:light-dark(#ffffff,#0f2537);--warn:light-dark(#9a4a12,#f3a46d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,8vw,50px);font-weight:800}
+h2{font-size:28px;font-weight:800;display:flex;gap:10px;align-items:center}
+h2 b{background:var(--aqua);color:#06263b;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:20px;flex:none}
+a{color:inherit}
+.top{background:#fff;text-align:center;padding:18px 16px 10px}
+.top img{width:min(330px,78vw);height:auto;display:block;margin:0 auto}
+.hero{position:relative;background:var(--navy);color:#fff}
+.hero img{width:100%;height:auto;display:block;max-height:52vh;object-fit:cover;object-position:center 40%}
+.hero .txt{padding:22px 16px 26px;max-width:760px;margin:0 auto}
+.hero p{margin:10px 0 0;color:#cfe8f2}
+.hero .zona{color:#7fd6f0;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:8px 16px 140px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px;margin-top:18px}
+section>p.sub{margin:8px 0 14px;color:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svc button{min-height:64px;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;font:600 17px Barlow,sans-serif;padding:10px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.svc button small{font-weight:400;color:var(--soft);font-size:13px}
+.svc button:hover{border-color:var(--aqua)}
+.item{border:2px solid var(--aqua);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:10px}
+.item header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item h3{font-size:22px}
+.item .x{border:0;background:none;color:var(--soft);font:600 15px Barlow,sans-serif;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.m2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;padding-bottom:6px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:500;cursor:pointer;background:var(--field)}
+.chips input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--aqua)}
+.chips label:has(input:checked){border-color:var(--aqua);background:light-dark(#e3f5fa,#123a52)}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.check input{width:22px;height:22px;min-height:0;accent-color:var(--aqua)}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:14px;color:var(--soft);margin-top:12px}
+.quote{background:var(--navy);color:#fff;border:0}
+.quote h2{color:#fff}
+.lines{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.lines li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2d5679;padding-bottom:8px}
+.lines li span:last-child{white-space:nowrap;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+.total strong{font-family:"Barlow Condensed",sans-serif;font-size:42px;font-weight:800;color:#7fd6f0;line-height:1}
+.quote .hint{color:#cfe8f2;margin-top:10px}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;background:#25D366;color:#06301a;font:800 22px "Barlow Condensed",sans-serif;text-decoration:none;margin-top:16px;padding:10px 16px;text-align:center}
+.alt{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.alt button{min-height:44px;border-radius:12px;border:2px solid #4b7699;background:transparent;color:#fff;font:600 16px Barlow,sans-serif;padding:8px 14px;cursor:pointer}
+.err{color:#ffd0b0;font-weight:600;margin:12px 0 0}
+.err:empty{display:none}
+.steps{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--aqua);color:#06263b;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:800;flex:none}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.mode button{min-height:84px;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:16px;font:800 24px "Barlow Condensed",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:12px 14px;text-align:start}
+.mode button small{font:400 14px Barlow,sans-serif;color:var(--soft)}
+.mode button[aria-pressed=true]{border-color:var(--aqua);background:light-dark(#e3f5fa,#123a52);box-shadow:inset 0 0 0 1px var(--aqua)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;box-shadow:0 -4px 16px #0003;z-index:5}
+.bar strong{font-family:"Barlow Condensed",sans-serif;font-size:26px;color:#7fd6f0}
+.bar a{background:var(--aqua);color:#06263b;font-weight:800;border-radius:12px;padding:10px 16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.tarifa{border:2px solid var(--aqua)}
+.tarifa ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tarifa li{display:flex;gap:10px;align-items:baseline}
+.tarifa li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua);flex:none;transform:translateY(-2px)}
+.ayuda{background:light-dark(#e8f7fb,#123a52);color:var(--ink);border:2px solid var(--aqua);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px;line-height:1.45}
+.ayuda ol{margin:6px 0 0;padding-left:20px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.fileb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:2px dashed var(--aqua);background:var(--field);color:var(--ink);font:700 18px Barlow,sans-serif;padding:10px 18px;cursor:pointer;margin-top:4px}
+.fileb:focus-within{outline:3px solid var(--aqua);outline-offset:2px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}
+.thumbs:empty{display:none}
+.thumbs figure{margin:0;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:#000a;color:#fff;font:700 16px Barlow,sans-serif;cursor:pointer}
+.locb{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:600 16px Barlow,sans-serif;padding:8px 14px;cursor:pointer;justify-self:start}
+.fotosend{background:#0f2f4a;border:2px solid #4b7699;border-radius:14px;padding:14px;margin-top:14px}
+.fotosend p{margin:0 0 10px;color:#cfe8f2}
+.fotosend button{min-height:50px;width:100%;border-radius:12px;border:0;background:var(--aqua);color:#06263b;font:800 20px "Barlow Condensed",sans-serif;cursor:pointer}
+footer{background:var(--navy);color:#cfe8f2;text-align:center;padding:26px 16px 110px}
+footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:24px;display:block}
+@media(max-width:420px){.svc{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .m2{grid-column:1/-1;padding:0}}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt="Hidrolimpio, la satisfacción se ve" width="900" height="550"></div>
+<div class="hero">
+  <img src="foto.jpg" alt="Acera antes y después del lavado a presión de Hidrolimpio" width="1080" height="762">
+  <div class="txt">
+    <h1>Cotice su lavado a presión</h1>
+    <p>Para residencias y locales comerciales. Seleccione lo que desea lavar, agende su cita y envíe su solicitud por WhatsApp. Le confirmamos el precio y la fecha.</p>
+    <p class="zona">San Pablo Viejo, David. Servicio en todo Chiriquí.</p>
+  </div>
+</div>
+
+<main>
+<form id="f" novalidate>
+<section class="tarifa" id="tarifa">
+  <h2>Tarifa</h2>
+  <ul>
+    <li><span><strong id="t-m2">$1.25</strong> por metro cuadrado lavado.</span></li>
+    <li><span><strong>Mínimo por visita: <span id="t-min">$40</span>.</strong> Cubre trabajos de hasta <span id="t-cubre">32</span> m². Si el área es menor, se cobra el mínimo.</span></li>
+    <li><span>El traslado se suma según la zona.</span></li>
+  </ul>
+</section>
+
+<section id="s0">
+  <h2>Tipo de propiedad</h2>
+  <div class="mode" role="group" aria-label="Tipo de propiedad">
+    <button type="button" id="m-casa" data-mode="casa" aria-pressed="true">Residencial<small>Casa, apartamento o finca. Precio aproximado al momento</small></button>
+    <button type="button" id="m-neg" data-mode="negocio" aria-pressed="false">Local comercial<small>Locales, plazas, oficinas e instituciones</small></button>
+  </div>
+</section>
+
+<section id="s1">
+  <h2><b>1</b>¿Qué desea lavar?</h2>
+  <p class="sub">Toque cada superficie. Puede agregar varias.</p>
+  <div class="svc" id="svc"></div>
+  <div id="items"></div>
+  <p class="empty" id="noitems">Todavía no ha agregado ninguna superficie.</p>
+  <div class="ayuda"><strong>¿No conoce las medidas?</strong> Tiene tres opciones:
+    <ol>
+      <li>Escriba un estimado. Un paso largo de un adulto mide cerca de 1 metro.</li>
+      <li>Adjunte fotos del área en el paso 2.</li>
+      <li>Solicite una visita para medir en el paso 3.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s1n" hidden>
+  <h2><b>1</b>Su local comercial</h2>
+  <p class="sub">Indíquenos qué necesita y le enviamos una propuesta por WhatsApp.</p>
+  <div class="grid2">
+    <label>Tipo de local
+      <select id="ntipo">
+        <option value="">Seleccione uno</option>
+        <option>Restaurante o fonda</option><option>Plaza o local comercial</option><option>Oficina o consultorio</option><option>Taller, lavadero o gasolinera</option><option>Clínica o farmacia</option><option>Cuartos o apartamentos de alquiler</option><option>Iglesia, escuela o institución</option><option>Otro</option>
+      </select>
+    </label>
+    <label>Nombre del negocio
+      <input id="nnombre" autocomplete="organization" placeholder="Ej.: Plaza San Pablo">
+    </label>
+  </div>
+  <p style="margin:16px 0 6px;font-weight:600">¿Qué desea lavar?</p>
+  <div class="chips" id="nitems"></div>
+  <label style="margin-top:14px">Medidas aproximadas (opcional)
+    <input id="nmed" placeholder="Ej.: fachada de 8 m de frente, estacionamiento para 10 autos">
+  </label>
+  <p style="margin:16px 0 6px;font-weight:600">¿Con qué frecuencia?</p>
+  <div class="chips" id="nfreq"></div>
+  <p class="hint" style="margin-top:10px">Con un plan quincenal o mensual, su local se mantiene impecable todo el año.</p>
+</section>
+
+<section id="sf">
+  <h2><b>2</b>Fotos del área</h2>
+  <p class="sub">Opcional. Con fotos le confirmamos el precio sin necesidad de visita.</p>
+  <label class="fileb">📷 Agregar fotos<input type="file" id="fotos" class="vh" accept="image/*" multiple></label>
+  <div class="thumbs" id="thumbs"></div>
+  <p class="hint" style="margin-top:10px">Las fotos no se guardan en esta página. Se envían por WhatsApp junto con su solicitud.</p>
+</section>
+
+<section id="s2">
+  <h2><b>3</b>Agende su cita</h2>
+  <p class="sub">Indíquenos el lugar, el día y la hora que prefiere. Le confirmamos la disponibilidad por WhatsApp.</p>
+  <div class="grid2">
+    <label>Zona o sector
+      <select id="zona" required>
+        <option value="">Seleccione su zona</option>
+      </select>
+    </label>
+    <label>Dirección o referencia
+      <input id="dir" autocomplete="street-address" placeholder="Ej.: Barriada Los Pinos, calle 3, portón blanco">
+    </label>
+  </div>
+  <p class="hint" id="zonahint" style="margin-top:10px"></p>
+  <label style="margin-top:14px">Ubicación en Google Maps (opcional)
+    <input id="maps" type="url" inputmode="url" placeholder="Pegue aquí el enlace de Google Maps">
+  </label>
+  <div style="display:grid;gap:6px;margin-top:10px">
+    <button type="button" class="locb" id="loc">📍 Usar mi ubicación actual</button>
+    <p class="hint" id="lochint" aria-live="polite"></p>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <label>Día que prefiere
+      <input id="fecha" type="date">
+    </label>
+    <label>Hora que prefiere
+      <select id="horario">
+        <option>7:00 a. m.</option><option>8:00 a. m.</option><option>9:00 a. m.</option><option>10:00 a. m.</option><option>11:00 a. m.</option><option>1:00 p. m.</option><option>2:00 p. m.</option><option>3:00 p. m.</option><option>4:00 p. m.</option><option selected>Cualquier horario</option>
+      </select>
+    </label>
+  </div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" id="visita">Prefiero una visita para medir y cotizar</label>
+  <p class="hint" style="margin-top:8px">La cita se separa con el 50% del precio y el resto se paga al terminar.</p>
+</section>
+
+<section id="s3">
+  <h2><b>4</b>Sus datos</h2>
+  <div class="grid2" style="margin-top:14px">
+    <label>Nombre
+      <input id="nombre" autocomplete="name" required>
+    </label>
+    <label id="tipowrap">Tipo de residencia
+      <select id="tipo">
+        <option>Casa</option><option>Apartamento o residencial</option><option>Finca</option><option>Otro</option>
+      </select>
+    </label>
+  </div>
+  <p style="margin:16px 0 6px;font-weight:600">¿Hay una toma de agua cerca?</p>
+  <div class="chips">
+    <label><input type="radio" name="agua" id="agua-si" value="Sí" checked>Sí</label>
+    <label><input type="radio" name="agua" id="agua-no" value="No">No</label>
+    <label><input type="radio" name="agua" id="agua-ns" value="No sé">No sé</label>
+  </div>
+  <p class="hint" style="margin-top:8px">Usted provee el agua. Nosotros llevamos la hidrolavadora y las mangueras.</p>
+  <label style="margin-top:14px">¿Algo más que debamos saber?
+    <textarea id="notas" placeholder="Ej.: el techo es de zinc, hay escalera, hay manchas de aceite"></textarea>
+  </label>
+  <label class="hp" aria-hidden="true">No llenar<input id="web" tabindex="-1" autocomplete="off"></label>
+</section>
+
+<section class="quote" id="cotizacion">
+  <h2><b>5</b>Su cotización</h2>
+  <ul class="lines" id="lines"></ul>
+  <div class="total"><span>Precio aproximado</span><strong id="tot">$0</strong></div>
+  <p class="hint">Es un estimado. El precio final se confirma con sus fotos o con una visita, sin compromiso.</p>
+  <p class="err" id="err" role="alert"></p>
+  <div class="fotos" style="background:#e8f7fb;color:#0b2a4a;border:2px solid #2bb3d1;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:16px;line-height:1.4"><strong>📷 ¿No conoce las medidas?</strong><br>Envíe su solicitud de todas formas. Con sus fotos o con una visita le damos el precio exacto.</div>
+  <a class="send" id="send" href="https://wa.me/50767845275" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  <div class="fotosend" id="fotosend" hidden>
+    <p><strong>Después, envíe sus fotos.</strong> Toque el botón, elija WhatsApp y luego el chat de Hidrolimpio.</p>
+    <button type="button" id="sendfotos">Enviar mis fotos</button>
+    <p class="hint" id="fotosmsg" aria-live="polite" style="margin:10px 0 0"></p>
+  </div>
+  <div class="alt">
+    <button type="button" id="copy">Copiar mensaje</button>
+    <button type="button" id="reset">Empezar de nuevo</button>
+  </div>
+  <p class="hint" id="copied" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>Cómo trabajamos</h2>
+  <ol class="steps">
+    <li>Usted nos envía su solicitud y sus fotos por WhatsApp al 6784-5275.</li>
+    <li>Le confirmamos el precio y la fecha de su cita.</li>
+    <li>Usted separa su cita con el 50% y paga el resto al terminar.</li>
+    <li>Llegamos con la hidrolavadora y las mangueras. Usted provee el agua.</li>
+    <li>Para locales comerciales, preparamos un plan quincenal o mensual a su medida.</li>
+  </ol>
+</section>
+</form>
+</main>
+
+<footer>
+  <b>Hidrolimpio</b>
+  La satisfacción se ve<br>
+  WhatsApp 6784-5275 · San Pablo Viejo, David. Servicio en todo Chiriquí.
+</footer>
+
+<div class="bar"><span>Aprox. <strong id="bartot">$0</strong></span><a href="#cotizacion">Ver mi cotización</a></div>
+
+<script>
+{
+/* ---- Valores fáciles de cambiar ---- */
+const CFG = {
+  whatsapp: '50767845275',
+  mostrarPrecio: true,      // false: no muestra montos, solo envía los datos
+  precioM2: 1.25,           // precio por m²
+  minimo: 40                // mínimo por visita (con $1.25 cubre hasta 32 m²)
+};
+const ZONAS = [
+  {g:'Zona 1 · cerca de San Pablo Viejo', t:[0,0], min:40, l:['San Pablo Viejo','San Pablo Nuevo','David Centro','San Carlitos','Las Lomas','Otro lugar de David']},
+  {g:'Zona 2', t:[5,10], min:40, l:['Bugaba','Boquerón']},
+  {g:'Zona 3', t:[15,25], min:40, l:['Boquete','Volcán']},
+  {g:'Zona 4', t:[25,40], min:50, l:['Puerto Armuelles','La Esperanza']},
+  {g:'Otro', t:null, min:40, l:['Otro lugar de Chiriquí']}
+];
+const SERV = [
+  {k:'acera', n:'Acera o entrada', d:'Largo × ancho', a:'Ancho', ph:[10,1.5]},
+  {k:'patio', n:'Patio, carport o garaje', d:'Largo × ancho', a:'Ancho', ph:[6,5]},
+  {k:'cerca', n:'Cerca o muro', d:'Largo × alto', a:'Alto', ph:[20,1.8], caras:true},
+  {k:'techo', n:'Techo', d:'Largo × ancho', a:'Ancho', ph:[10,8]},
+  {k:'mueble', n:'Sillas y mobiliario', d:'Por cantidad, con fotos', cant:true},
+  {k:'otro', n:'Otros', d:'Galera, taller, escaleras, ventanas', otro:true}
+];
+const NEG_ITEMS = ['Fachada y acera del local','Estacionamiento (aceite, chicle, manchas)','Contenedores y área de basura','Pasillos, escaleras y paredes exteriores','Techo o canales','Otro'];
+const NEG_FREQ = ['Una sola vez','Cada quince días','Cada mes','Cada vez que sale un inquilino'];
+/* ------------------------------------ */
+
+const $ = i => document.getElementById(i);
+const money = v => '$' + (Math.round(v*100)/100).toFixed(2).replace(/\.00$/, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items = [], seq = 0, code = newCode();
+function newCode(){const d=new Date();const p=n=>String(n).padStart(2,'0');return 'HL-'+p(d.getDate())+p(d.getMonth()+1)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();}
+
+$('nitems').innerHTML = NEG_ITEMS.map((t,i) => `<label><input type="checkbox" id="ni${i}" value="${t}">${t}</label>`).join('');
+$('nfreq').innerHTML = NEG_FREQ.map((t,i) => `<label><input type="radio" name="nf" id="nf${i}" value="${t}" ${i===2?'checked':''}>${t}</label>`).join('');
+let mode = 'casa';
+$('t-m2').textContent = money(CFG.precioM2); $('t-min').textContent = money(CFG.minimo); $('t-cubre').textContent = Math.floor(CFG.minimo/CFG.precioM2);
+if (!CFG.mostrarPrecio) $('tarifa').hidden = true;
+{ const d=new Date(); const p=n=>String(n).padStart(2,'0'); $('fecha').min = d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+let fotos = [];
+function drawFotos(){
+  $('thumbs').innerHTML = fotos.map((f,i) => `<figure><img src="${f.url}" alt="Foto ${i+1} del área"><button type="button" data-rmfoto="${i}" aria-label="Quitar foto ${i+1}">×</button></figure>`).join('');
+  $('fotosend').hidden = !fotos.length; $('fotosmsg').textContent = '';
+}
+function setMode(m){ mode = m === 'negocio' ? 'negocio' : 'casa';
+  $('m-casa').setAttribute('aria-pressed', mode==='casa'); $('m-neg').setAttribute('aria-pressed', mode==='negocio');
+  $('s1').hidden = mode !== 'casa'; $('s1n').hidden = mode !== 'negocio'; $('tipowrap').hidden = mode !== 'casa'; calc(); }
+const negSel = () => NEG_ITEMS.filter((t,i) => $('ni'+i).checked);
+const negFreq = () => (document.querySelector('input[name=nf]:checked')||{}).value || '';
+$('svc').innerHTML = SERV.map(s => `<button type="button" data-k="${s.k}">${s.n}<small>${s.d}</small></button>`).join('');
+$('zona').innerHTML += ZONAS.map((z,i) => `<optgroup label="${z.g}">${z.l.map(l => `<option value="${i}|${l}">${l}</option>`).join('')}</optgroup>`).join('');
+
+function addItem(k, data){
+  const s = SERV.find(x => x.k === k); if (!s) return;
+  items.push(Object.assign({id:++seq, k, largo:'', ancho:'', nose:false, caras:'1', cant:'', que:'', desc:'', om:false, oa:false, oo:false, ot:''}, data||{}));
+  draw(); calc();
+  const el = document.querySelector(`[data-id="${seq}"] input`); if (el && !data) el.focus();
+}
+function m2(it){ const s=SERV.find(x=>x.k===it.k); if (s.cant||s.otro||it.nose) return null; const a=parseFloat(it.largo), b=parseFloat(it.ancho); if(!(a>0&&b>0)) return null; return a*b*(s.caras&&it.caras==='2'?2:1); }
+function draw(){
+  $('noitems').hidden = items.length > 0;
+  $('items').innerHTML = items.map(it => {
+    const s = SERV.find(x => x.k === it.k), id = it.id;
+    let body;
+    if (s.otro) {
+      body = `<label>¿Qué es?<input data-f="que" value="${esc(it.que)}" placeholder="Ej.: galera, porqueriza, taller o garaje, escaleras, ventanas"></label>
+        <label>Detalles del trabajo<textarea data-f="desc" placeholder="Medidas aproximadas, de qué es el piso o las paredes, y qué hay: aceite de carro, grasa, estiércol, etc.">${esc(it.desc)}</textarea></label>
+        <p class="hint">Revisamos este trabajo y le enviamos el precio por WhatsApp.</p>`;
+    } else if (s.cant) {
+      body = `<label>¿Cuántas piezas o qué equipo?<input data-f="cant" value="${esc(it.cant)}" placeholder="Ej.: 50 sillas y 6 mesas"></label>
+        <p class="hint">Este trabajo se cotiza con fotos.</p>`;
+    } else {
+      const v = m2(it);
+      body = `<div class="row">
+          <label>Largo (m)<input data-f="largo" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(it.largo)}" placeholder="${s.ph[0]}" ${it.nose?'disabled':''}></label>
+          <label>${s.a} (m)<input data-f="ancho" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(it.ancho)}" placeholder="${s.ph[1]}" ${it.nose?'disabled':''}></label>
+          <div class="m2" data-m2>${v ? (Math.round(v*10)/10)+' m²' : '— m²'}</div>
+        </div>
+        <p class="hint">¿No tiene la medida exacta? Escriba un estimado.</p>
+        <label class="check"><input type="checkbox" data-f="nose" ${it.nose?'checked':''}>No conozco las medidas: envío fotos o solicito visita</label>
+        <p style="margin:4px 0 0;font-weight:600">¿Qué hay en la superficie?</p>
+        <div class="chips">
+          <label><input type="checkbox" data-f="om" ${it.om?'checked':''}>Moho verde o suciedad por lluvia</label>
+          <label><input type="checkbox" data-f="oa" ${it.oa?'checked':''}>Aceite o grasa (taller)</label>
+          <label><input type="checkbox" data-f="oo" ${it.oo?'checked':''}>Otra cosa</label>
+        </div>
+        <label>Observaciones<input data-f="ot" value="${esc(it.ot)}" placeholder="Ej.: manchas de óxido, pintura vieja, mucho barro"></label>
+        <p class="hint">Si hay moho fuerte, aceite u otra cosa, el precio puede ajustarse al ver sus fotos.</p>
+        ${s.caras ? `<label>¿Qué lados se lavan?<select data-f="caras"><option value="1" ${it.caras==='1'?'selected':''}>Un solo lado</option><option value="2" ${it.caras==='2'?'selected':''}>Los dos lados</option></select></label>` : ''}
+`;
+    }
+    return `<div class="item" data-id="${id}"><header><h3>${s.n}</h3><button type="button" class="x" data-del="${id}">Quitar</button></header>${body}</div>`;
+  }).join('');
+}
+function obsTxt(it){ const o=[]; if(it.om)o.push('moho verde o suciedad por lluvia'); if(it.oa)o.push('aceite o grasa'); if(it.oo)o.push('otra cosa'); if(it.ot&&it.ot.trim())o.push(it.ot.trim()); return o.join(', '); }
+function obs(it){ return !!obsTxt(it); }
+function zona(){ const v=$('zona').value; if(!v) return null; const [i,l]=v.split('|'); return {z:ZONAS[+i], lugar:l, n:+i}; }
+
+function calc(){
+  if (mode === 'negocio') return calcNeg();
+  let lo=0, hi=0, pend=[], lines=[];
+  for (const it of items){
+    const s = SERV.find(x=>x.k===it.k), v = m2(it);
+    if (v){ lo += v*CFG.precioM2; hi += v*CFG.precioM2;
+      lines.push([`${s.n} · ${Math.round(v*10)/10} m²`, money(v*CFG.precioM2)]); }
+    else { pend.push(s.n); lines.push([s.otro && it.que.trim() ? 'Otros: ' + it.que.trim() : s.n, s.otro || s.cant ? 'le enviamos el precio' : 'con fotos o visita']); }
+  }
+  if (items.some(obs)) lines.push(['Observaciones marcadas', 'el precio puede ajustarse']);
+  const zz = zona(), min = zz ? zz.z.min : CFG.minimo;
+  const hasM2 = lo > 0;
+  if (hasM2 && (lo < min || hi < min)){ lines.push([`Mínimo por visita${min>CFG.minimo?' en esta zona':''} (hasta ${Math.floor(min/CFG.precioM2)} m²)`, money(min)]); lo=Math.max(lo,min); hi=Math.max(hi,min); }
+  else if (!hasM2 && items.length) lines.push(['Mínimo por visita', money(min)]);
+  let tr = null;
+  if (zz){ tr = zz.z.t; lines.push(['Traslado a ' + zz.lugar, tr===null ? 'por confirmar' : tr[1]===0 ? 'sin cargo' : `${money(tr[0])} a ${money(tr[1])}`]); }
+  else if (items.length) lines.push(['Traslado', 'seleccione su zona']);
+  if (hasM2 && tr){ lo += tr[0]; hi += tr[1]; }
+  let txt = '$0';
+  if (hasM2) txt = (Math.round(lo)===Math.round(hi) ? money(Math.round(lo)) : money(Math.round(lo)) + ' a ' + money(Math.round(hi))) + (pend.length || (zz && tr===null) || !zz ? '+' : '');
+  else if (items.length) txt = 'Desde ' + money(zz ? zz.z.min : CFG.minimo);
+  $('lines').innerHTML = (lines.length ? lines : [['Agregue lo que desea lavar', '']]).map(([a,b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+  if (!CFG.mostrarPrecio){ document.querySelectorAll('#lines li span:last-child').forEach(e=>e.textContent=''); txt = items.length ? 'Le cotizamos por WhatsApp' : '—'; }
+  $('tot').textContent = txt; $('bartot').textContent = txt;
+  $('zonahint').textContent = zz ? (zz.z.t===null ? 'El traslado lo confirmamos según la distancia.' : zz.z.min>CFG.minimo ? `En esta zona el mínimo por visita es de ${money(zz.z.min)}. Si varios vecinos agendan el mismo día, el traslado se reparte.` : zz.z.t[1]===0 ? 'En esta zona no cobramos traslado.' : 'Si varios vecinos agendan el mismo día, el traslado se reparte.') : '';
+  state.priceText = txt;
+  $('send').href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(message());
+  snap();
+}
+function calcNeg(){
+  const zz = zona(), sel = negSel(), lines = [];
+  if ($('ntipo').value) lines.push(['Negocio', $('ntipo').value]);
+  sel.forEach(t => lines.push([t, 'en la propuesta']));
+  if (sel.length) lines.push(['Frecuencia', negFreq()]);
+  if (zz) lines.push(['Lugar', zz.lugar]);
+  $('lines').innerHTML = (lines.length ? lines : [['Elija qué desea lavar en su local', '']]).map(([a,b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+  const txt = sel.length ? 'Propuesta a su medida' : '—';
+  $('tot').textContent = txt; $('bartot').textContent = sel.length ? 'Propuesta' : '—';
+  $('zonahint').textContent = zz && zz.z.t === null ? 'El traslado lo confirmamos según la distancia.' : '';
+  state.priceText = '';
+  $('send').href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(message());
+  snap();
+}
+function messageNeg(){
+  const zz = zona(), agua = (document.querySelector('input[name=agua]:checked')||{}).value || '';
+  const L = [`Hola, Hidrolimpio. Quiero una propuesta de limpieza para mi negocio. (Solicitud ${code})`, ''];
+  L.push('Negocio: ' + ($('nnombre').value.trim() || '—') + ($('ntipo').value ? ' (' + $('ntipo').value + ')' : ''));
+  L.push('Contacto: ' + ($('nombre').value.trim() || '—'));
+  L.push('Tipo de propiedad: Local comercial');
+  L.push('Lugar: ' + (zz ? zz.lugar : '—') + ($('dir').value.trim() ? ', ' + $('dir').value.trim() : ''));
+  citaLines(L);
+  L.push('', 'Qué lavar:'); const sel = negSel(); (sel.length ? sel : ['—']).forEach(t => L.push('• ' + t));
+  if ($('nmed').value.trim()) L.push('Medidas aproximadas: ' + $('nmed').value.trim());
+  L.push('Frecuencia: ' + negFreq());
+  L.push('', 'Agua cerca: ' + agua);
+  if ($('notas').value.trim()) L.push('Notas: ' + $('notas').value.trim());
+  L.push('', fotos.length ? `Les envío ${fotos.length} foto${fotos.length>1?'s':''} del lugar a continuación.` : 'Les envío fotos del lugar por aquí.');
+  return L.join('\n');
+}
+const state = {priceText:''};
+function citaLines(L){
+  const zz = zona();
+  if ($('maps').value.trim()) L.push('Ubicación: ' + $('maps').value.trim());
+  L.push('', 'Cita:');
+  L.push('• Día: ' + ($('fecha').value ? $('fecha').value.split('-').reverse().join('/') : 'a convenir'));
+  L.push('• Hora: ' + $('horario').value);
+  if ($('visita').checked) L.push('• Prefiero una visita para medir y cotizar');
+}
+function message(){
+  if (mode === 'negocio') return messageNeg();
+  const zz = zona(), agua = (document.querySelector('input[name=agua]:checked')||{}).value || '';
+  const L = [`Hola, Hidrolimpio. Quiero cotizar una limpieza. (Cotización ${code})`, ''];
+  L.push('Nombre: ' + ($('nombre').value.trim() || '—'));
+  L.push('Tipo de propiedad: Residencial (' + $('tipo').value.toLowerCase() + ')');
+  L.push('Lugar: ' + (zz ? zz.lugar : '—') + ($('dir').value.trim() ? ', ' + $('dir').value.trim() : ''));
+  citaLines(L);
+  L.push('', 'Qué lavar:');
+  for (const it of items){
+    const s = SERV.find(x=>x.k===it.k), v = m2(it);
+    let t = '• ' + s.n + ': ';
+    if (s.otro) t = '• Otros: ' + (it.que.trim() || 'por detallar') + (it.desc.trim() ? '. ' + it.desc.trim() : '');
+    else if (s.cant) t += (it.cant.trim() || 'por detallar') + ' (mando fotos)';
+    else if (v) t += `${it.largo} × ${it.ancho} m = ${Math.round(v*10)/10} m²` + (s.caras && it.caras==='2' ? ', los dos lados' : '');
+    else t += 'medidas por confirmar (mando fotos)';
+    if (!s.cant && !s.otro && obsTxt(it)) t += '. Observaciones: ' + obsTxt(it);
+    L.push(t);
+  }
+  if (!items.length) L.push('• —');
+  L.push('', 'Agua cerca: ' + agua);
+  if ($('notas').value.trim()) L.push('Notas: ' + $('notas').value.trim());
+  if (CFG.mostrarPrecio && state.priceText && state.priceText !== '$0') L.push('', 'Precio aproximado del formulario: ' + state.priceText);
+  L.push('', fotos.length ? `Les envío ${fotos.length} foto${fotos.length>1?'s':''} del área a continuación.` : 'Les envío fotos del área por aquí.');
+  return L.join('\n');
+}
+function check(){
+  if ($('web').value) return 'No se pudo preparar la cotización.';
+  if (mode === 'negocio'){
+    if (!$('ntipo').value) return 'Seleccione el tipo de local.';
+    if (!negSel().length) return 'Marque al menos un área para lavar.';
+  } else if (!items.length) return 'Agregue al menos una superficie para lavar.';
+  if (!zona()) return 'Seleccione su zona o sector.';
+  if (!$('nombre').value.trim()) return 'Escriba su nombre.';
+  return '';
+}
+
+$('svc').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) addItem(b.dataset.k); });
+$('items').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b){ items = items.filter(i => i.id !== +b.dataset.del); draw(); calc(); } });
+$('items').addEventListener('input', e => {
+  const box = e.target.closest('.item'), f = e.target.dataset.f; if (!box || !f) return;
+  const it = items.find(i => i.id === +box.dataset.id);
+  if (f === 'nose') { it.nose = e.target.checked; draw(); }
+  else it[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (f === 'largo' || f === 'ancho' || f === 'caras'){ const v = m2(it); box.querySelector('[data-m2]') && (box.querySelector('[data-m2]').textContent = v ? (Math.round(v*10)/10) + ' m²' : '— m²'); }
+  calc();
+});
+document.querySelector('.mode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+$('s1n').addEventListener('input', calc); $('s1n').addEventListener('change', calc);
+['zona','dir','maps','visita','nombre','tipo','fecha','horario','notas','agua-si','agua-no','agua-ns'].forEach(i => { $(i).addEventListener('input', calc); $(i).addEventListener('change', calc); });
+$('send').addEventListener('click', e => { const m = check(); $('err').textContent = m; if (m){ e.preventDefault(); } });
+$('copy').addEventListener('click', () => {
+  const m = check(); $('err').textContent = m; if (m) return;
+  navigator.clipboard.writeText(message()).then(() => { $('copied').textContent = 'Mensaje copiado. Péguelo en WhatsApp al 6784-5275.'; })
+    .catch(() => { $('copied').textContent = 'No se pudo copiar. Use el botón verde o escríbanos al 6784-5275.'; });
+});
+$('reset').addEventListener('click', () => {
+  items = []; code = newCode(); fotos.forEach(f => URL.revokeObjectURL(f.url)); fotos = []; drawFotos(); $('lochint').textContent = ''; $('f').reset(); setMode(mode); $('err').textContent = ''; $('copied').textContent = ''; draw(); calc(); scrollTo({top:0});
+});
+$('f').addEventListener('submit', e => e.preventDefault());
+$('fotos').addEventListener('change', e => {
+  for (const file of e.target.files) if (/^image\//.test(file.type) && fotos.length < 10) fotos.push({file, url: URL.createObjectURL(file)});
+  e.target.value = ''; drawFotos(); calc();
+});
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('[data-rmfoto]'); if (!b) return; const [f] = fotos.splice(+b.dataset.rmfoto, 1); URL.revokeObjectURL(f.url); drawFotos(); calc(); });
+$('sendfotos').addEventListener('click', async () => {
+  const files = fotos.map(f => f.file);
+  if (navigator.canShare && navigator.canShare({files})) {
+    try { await navigator.share({files, title: 'Fotos para Hidrolimpio'}); $('fotosmsg').textContent = 'Listo. Si no las vio llegar, adjúntelas en el chat con el clip.'; }
+    catch (err) { if (err.name !== 'AbortError') $('fotosmsg').textContent = 'No se pudieron compartir. Adjúntelas en el chat de WhatsApp con el clip 📎.'; }
+  } else $('fotosmsg').textContent = 'Este navegador no permite enviarlas desde aquí. Adjúntelas en el chat de WhatsApp con el clip 📎.';
+});
+$('loc').addEventListener('click', () => {
+  if (!navigator.geolocation){ $('lochint').textContent = 'Su navegador no permite compartir la ubicación. Pegue el enlace de Google Maps.'; return; }
+  $('lochint').textContent = 'Buscando su ubicación…';
+  navigator.geolocation.getCurrentPosition(p => {
+    $('maps').value = 'https://maps.google.com/?q=' + p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
+    $('lochint').textContent = 'Ubicación agregada. Si no está en el lugar del trabajo, pegue el enlace de Google Maps de la dirección correcta.'; calc();
+  }, () => { $('lochint').textContent = 'No se pudo obtener la ubicación. Pegue el enlace de Google Maps.'; }, {enableHighAccuracy:true, timeout:15000});
+});
+
+const FIELDS = ['zona','dir','maps','nombre','tipo','fecha','horario','notas','ntipo','nnombre','nmed'];
+function snap(){
+  window.claude?.hot?.snapshot?.(() => ({items, seq, code, f: Object.fromEntries(FIELDS.map(i => [i, $(i).value])), agua: (document.querySelector('input[name=agua]:checked')||{}).id || '', mode, ni: NEG_ITEMS.map((t,i) => $('ni'+i).checked), nf: (document.querySelector('input[name=nf]:checked')||{}).id || ''}));
+}
+function start(d){
+  if (d && Array.isArray(d.items)){ items = d.items; seq = d.seq|0; code = d.code || code;
+    for (const i of FIELDS) if (d.f && i in d.f) $(i).value = d.f[i];
+    if (d.agua && $(d.agua)) $(d.agua).checked = true;
+    if (Array.isArray(d.ni)) d.ni.forEach((c,i) => { if ($('ni'+i)) $('ni'+i).checked = !!c; });
+    if (d.nf && $(d.nf)) $(d.nf).checked = true; }
+  draw(); setMode(d && d.mode);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
